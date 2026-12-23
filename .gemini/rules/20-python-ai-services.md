@@ -1,44 +1,38 @@
-# 20 - Directrices para Microservicios de Python, Agentes Inteligentes e IA Cloud-Native
+# 20 - Directrices para Aplicaciones Python, Agentes Inteligentes e Integración de Modelos LLM
 
-Aplica a cualquier archivo bajo directorios `python_services/`, `src/`, `ai/`, `agents/`, `scripts/` o con extensión `.py`.
+Aplica a proyectos o módulos en Python (`*.py`), tanto en aplicaciones web funcionales locales/VPS como en sistemas con modelos de IA o adaptación de repositorios externos.
 
 ---
 
 ## 1. Gestión del Entorno, Paquetes y Runtime
-- **Runtime:** Python 3.11+ o 3.12+. Utilizar sintaxis moderna de tipado (`str | None` en lugar de `Optional[str]`).
-- **Gestión de Paquetes:** Priorizar `uv` o `poetry` para una resolución de dependencias determinista y ultrarrápida. Archivo `requirements.txt` o `pyproject.toml` versionado.
+- **Runtime:** Python 3.11+ o 3.12+ con tipado moderno (`str | None`).
+- **Respeto al Gestor del Proyecto:** En repositorios existentes o adaptados, respetar su `requirements.txt` o `pyproject.toml` original. En proyectos nuevos, usar el gestor que prefiera el usuario (`venv` + `pip`, `uv` o `poetry`).
 
 ---
 
-## 2. Paradigma Asíncrono y Validación Estricta con Pydantic v2
-- **Async-First:** Toda operación con operaciones I/O intensivas (endpoints de API, consultas SQL, llamadas a LLMs o bases vectoriales) debe ser declarada como `async def` utilizando clientes asíncronos (`httpx`, `asyncpg`, `aiofiles`).
-- **Pydantic v2:**
-  - Todo payload de entrada y respuesta de endpoint debe modelarse con `pydantic.BaseModel`.
-  - Habilitar `model_config = ConfigDict(strict=True)` para datos críticos o de validación de herramientas.
+## 2. Desarrollo Web Seguro, Asíncrono y Validación con Pydantic v2
+- **Proporcionalidad:** Usar FastAPI, Flask, Django o scripts puros según la naturaleza real del proyecto acordada con el usuario (no forzar microservicios complejos si es una utilidad o app web directa).
+- **Async-First en Operaciones I/O:** Cuando se utilice FastAPI o llamadas a APIs/LLMs, emplear `async def` y clientes no bloqueantes (`httpx`, `asyncpg`).
+- **Validación de Datos:** Validar entradas de usuario y esquemas con `pydantic.BaseModel` para garantizar seguridad y contratos claros.
 
 ---
 
-## 3. Buenas Prácticas para Desarrollo con Enfoque de Agentes Inteligentes
-- **Orquestación y Grafos de Estado:**
-  - Estructurar agentes como máquinas de estado o grafos dirigidos (patrón StateGraph / LangGraph / ReAct).
-  - Separar claramente la planificación (Planner), ejecución de herramientas (Tool Execution) y síntesis/crítica (Evaluator/Critic).
-- **Tool Calling Tipado:**
-  - Cada herramienta (tool) expuesta a un agente debe contar con docstring detallado y esquema Pydantic para sus argumentos.
-  - Validar siempre los argumentos de las herramientas antes de su ejecución.
-- **Memoria Contextual:**
-  - Memoria a corto plazo (ventana de conversación): gestionar en memoria o Redis.
-  - Memoria a largo plazo / RAG: búsqueda híbrida combinando similitud densa vectorial (`pgvector`) con búsqueda léxica (BM25) y fusión recíproca de rangos (RRF).
-- **Límites de Recursión y Resiliencia:**
-  - Definir `max_iterations` y timeouts en todo bucle agentico para evitar loops infinitos.
-  - Implementar reintentos exponenciales con jitter (`tenacity`) para mitigar rate limits de LLMs.
+## 3. Buenas Prácticas con Modelos LLM, Agentes y Adaptación Cross-LLM
+- **Portabilidad y Adaptación (Claude / OpenAI → Gemini / Antigravity):**
+  - Al adaptar proyectos provenientes de otros ecosistemas (como Claude Work / Anthropic SDK u OpenAI), desacoplar el cliente LLM detrás de un adaptador limpio o variables en `.env` (`GEMINI_API_KEY`, `MODEL_NAME`), preservando intacta la funcionalidad completa y seguridad de la aplicación original.
+- **Orquestación de Agentes (cuando el proyecto lo requiera):**
+  - Separar planificación, herramientas tipadas (con esquemas validados) y evaluación.
+  - Definir `max_iterations`, timeouts y manejo de errores con reintentos controlados para evitar bucles infinitos o gastos innecesarios de tokens/API.
+- **Persistencia Proporcional:**
+  - Usar SQLite, PostgreSQL estándar o almacenamiento local según la escala del proyecto; reservar `pgvector`/Redis únicamente cuando el usuario solicite búsqueda vectorial o caché distribuida.
 
 ---
 
-## 4. Estándares Cloud-Native y Despliegue en Contenedores (GCP, AWS)
-- **12-Factor App:** Configuración 100% inyectada vía variables de entorno (`.env` local, Secret Manager en nube).
-- **Puerto Dinámico:** Escuchar obligatoriamente en `${PORT:-8080}` para compatibilidad nativa con **Google Cloud Run**, **AWS App Runner** y **AWS ECS**.
-- **Healthcheck Endpoint:** Implementar `/health` para chequeos de vivacidad (Liveness) y `/ready` para preparación (Readiness).
-- **Dockerfile Multi-Stage:**
-  - Compilación de dependencias en etapa builder.
-  - Runtime limpio ejecutado con usuario no root (`appuser`).
-  - `.dockerignore` estricto excluyendo `.git`, `.env`, `__pycache__` y carpetas de pruebas.
+## 4. Despliegue Cloud y Contenedores (ESTRICTAMENTE OPT-IN / BAJO DEMANDA)
+> [!IMPORTANT]
+> **Política de Costo Cero por Defecto:**
+> Las aplicaciones Python se configuran por defecto para ejecución **100% local o en servidor propio** sin asumir costos de nube pública.
+
+- **Solo cuando el usuario solicite explícitamente despliegue en contenedores o nube (GCP / AWS / PaaS):**
+  - Aplicar configuración 12-Factor vía `.env`, puerto configurable `${PORT:-8080}`, endpoint `/health` y `Dockerfile` multi-stage con usuario no root (`appuser`).
+  - **Prohibido** generar configuraciones de GCP Cloud Run o pipelines cloud si el usuario no eligió expresamente ese destino.

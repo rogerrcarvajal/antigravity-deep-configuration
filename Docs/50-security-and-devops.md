@@ -1,36 +1,34 @@
-# 50 - Directrices de Seguridad, QA, DevOps y Despliegue Cloud-Native
+# 50 - Directrices de Seguridad, QA, Control de Versiones y Empaquetado Opcional
 
-Aplica a la validación de código, pruebas automatizadas, empaquetado en contenedores y pipelines de despliegue a la nube.
+Aplica de forma transversal a aplicaciones web, sistemas PHP, proyectos adaptados, aplicaciones móviles (Android/iOS) y servicios backend.
 
 ---
 
-## 1. Auditoría de Seguridad Zero-Trust y OWASP Top 10
-Todo agente o desarrollador debe auditar activamente:
-- **Cero Secretos en Código:** Prohibido estrictamente incluir API keys, tokens o credenciales en archivos del repositorio. Usar variables de entorno (`.env` local y GitHub Secrets en CI/CD).
-- **Inyección SQL y Comandos:**
+## 1. Auditoría Universal de Seguridad Zero-Trust y OWASP Top 10
+Toda aplicación funcional (sea local, web, móvil o en nube) debe cumplir estándares estrictos de seguridad:
+- **Cero Secretos en Código:** Prohibido incluir API keys, credenciales o tokens en el código fuente. Usar `.env` (ignorado en `.gitignore`) o gestores seguros de secretos.
+- **Prevención de Inyecciones:**
   - En PHP: Sentencias preparadas con PDO obligatorias.
-  - En Python: Consultas parametrizadas con `asyncpg` o SQLAlchemy, y validación estricta de payloads con Pydantic v2.
-- **Autenticación y Sesiones:** Tokens seguros, expiración controlada y cabeceras de protección (`HttpOnly`, `SameSite=Lax`, `Secure`).
-- **Sanitización XSS y CSRF:** Escape de salidas HTML y validación de tokens anti-CSRF en peticiones mutantes.
+  - En Python / Node / TS: Consultas parametrizadas y validación estricta de esquemas de entrada.
+- **Autenticación, Sesiones y Cabeceras:** Manejo seguro de sesiones/JWT, cookies protegidas (`HttpOnly`, `SameSite`, `Secure` en HTTPS) y control de acceso por rutas.
+- **Sanitización XSS, CSRF y CORS:** Escape de salidas en vistas web, protección CSRF en formularios/mutaciones y políticas CORS acotadas.
 
 ---
 
-## 2. Automatización DevOps con GitHub MCP
-- El agente `qa-security-auditor` se encarga de:
-  1. Validar que la suite de pruebas unitarias y linters pase al 100% con 0 fallos antes de promover código.
-  2. Crear ramas de feature limpias: `feature/nombre-de-la-tarea` o `feature/s<X>-<Y>-<slug>`.
-  3. Crear Pull Requests utilizando la herramienta MCP de GitHub con trazabilidad `Ref #X` (sin auto-cierre indebido), resumen de cambios y estado de CI.
+## 2. Calidad, Pruebas y Gobernanza en GitHub
+- Validar que la aplicación funcione de extremo a extremo y que las pruebas/linters pasen con 0 errores antes de dar por cerrada una entrega.
+- Respetar siempre al usuario como **Orquestador Principal**: trabajar en ramas limpias cuando corresponda y confirmar antes de realizar push o crear Pull Requests hacia repositorios remotos.
 
 ---
 
-## 3. Estándares Cloud-Native y Despliegue Multi-Cloud (GCP, AWS)
-- **Contenedores OCI (Docker):**
-  - Todo microservicio o aplicación cloud-native debe contar con un `Dockerfile` multi-stage que corra bajo un usuario sin privilegios (`appuser`).
-  - Puerto dinámico gestionado mediante la variable de entorno `PORT` (por defecto `8080`).
-  - Healthcheck `/health` configurado en el contenedor para orquestadores en la nube.
-- **Pipelines CI/CD desde GitHub Actions:**
-  - Automatizar la construcción y publicación de imágenes en registros de contenedores:
-    * **Google Cloud Platform:** Google Artifact Registry / Google Container Registry (GCR) y despliegue a **Cloud Run**.
-    * **Amazon Web Services:** Amazon ECR y despliegue a **AWS App Runner** o **AWS ECS Fargate**.
-    * **PaaS Modernas:** Despliegue automatizado en Render, Railway o Fly.io.
-  - Autenticación en la nube mediante Workload Identity Federation o credenciales seguras inyectadas en GitHub Secrets (`GCP_SA_KEY`, `AWS_ACCESS_KEY_ID`, etc.).
+## 3. Empaquetado y Despliegue Según el Destino Elegido por el Usuario
+
+> [!IMPORTANT]
+> **El destino de despliegue NUNCA se asume automáticamente hacia GCP u otra nube paga.** Se aplica únicamente la guía correspondiente a lo que el programador haya definido:
+
+- **Opción A — Ejecución Local / Hosting Web / VPS ($0 Nube Pública):**
+  - Documentar requisitos claros en `README.md`, `.env.example` y scripts de arranque local (XAMPP, `npm run dev/build`, `uvicorn`, etc.).
+- **Opción B — Aplicaciones Móviles (Android / Google Play / iPadOS / PWA):**
+  - Configurar firma segura (fuera de Git), permisos mínimos en `AndroidManifest.xml`, validación en AVD/dispositivo vía `android-cli` / ADB y generación limpia de `.apk` / `.aab` o PWA.
+- **Opción C — Contenedores y Nube Pública (GCP / AWS / PaaS — SOLO BAJO SOLICITUD EXPRESA):**
+  - Únicamente cuando el usuario ordene desplegar en contenedores o nube: crear `Dockerfile` multi-stage con usuario sin privilegios (`appuser`), variable `PORT`, healthcheck `/health` y workflow CI/CD para la plataforma específica que el usuario haya autorizado.
