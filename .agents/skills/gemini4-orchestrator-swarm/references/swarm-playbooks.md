@@ -1,55 +1,59 @@
-# Playbooks Prácticos de Orchestrator y `/swarm` con Carbon · Neon · Hydrogen
+# Playbooks Prácticos de Orchestrator y `/swarm` (Carbon · Neon · Helium · Claude 5.5)
 
-## Playbook 1: Arquitectura Crítica en Sesión Única con `Orchestrator (Carbon)`
+## Playbook 1: Sesión Única con el Nuevo Menú Agrupado `Orchestrator`
 
-Para diseñar e implementar un subsistema complejo sin administrar múltiples agentes manualmente:
+Elige el planificador dentro del submenú **`Orchestrator`** según la naturaleza de la tarea:
 
-1. Selecciona **`Orchestrator (Carbon)`** (o **`Gemini 4 Carbon (Medium/High)`**) en el selector de modelos.
-2. Si existe grafo en `graphify-out/`, el orquestador consultará primero `graphify query` / `path` ahorrando hasta un 80% de tokens.
-3. **Carbon** formulará el plan arquitectónico y supervisará mientras **Hydrogen** escribe el código, ejecuta la suite de pruebas y valida el resultado en bucle hasta 0 errores.
+- **`Orchestrator → Gemini Neon`** *(Default Diario)*: Apps web funcionales, APIs, refactorizaciones medianas y lectura de repositorios completos (1M tokens).
+- **`Orchestrator → Gemini Carbon`** *(Arquitectura Crítica)*: Diseño desde cero complejo, migraciones delicadas, seguridad o bugs difíciles de raíz.
+- **`Orchestrator → Claude Opus 5.5`** *(Contraste Multi-Familia)*: Cuando desees planificación con estilo Opus 5.5 combinada con la ejecución rápida de Antigravity.
+
+> Si existe grafo en `graphify-out/`, consulta primero `graphify query` / `path` antes de leer archivos enteros para ahorrar contexto adicional.
 
 ---
 
-## Playbook 2: Enjambre de Élite con la Tríada Completa (`/swarm-pro`)
+## Playbook 2: Enjambre de Élite (`/swarm-pro`) con Carbon + Neon + Helium
 
-Cuando un proyecto grande puede dividirse en varios frentes simultáneos sin colisión de archivos:
+Cuando una tarea grande pueda dividirse en 3 o más frentes independientes sin colisión de archivos:
 
-1. **Título del Swarm:**
+1. **Verificar modelos y cuotas exactas en vivo:**
    ```json
-   swarm{"action": "title", "title": "Despliegue Paralelo Tríada Gemini 4 (Carbon + Neon + Hydrogen)"}
+   swarm{"action": "models"}
+   swarm{"action": "title", "title": "Enjambre Carbon/Neon + Workers Helium"}
    ```
-2. **Distribución Estratégica de Workers (`swarm{action:"add"}`):**
-   - **`core-architect`** (`workspace: "share"`, `model: "gemini-4-carbon-high"`): Posee el núcleo de dominio, seguridad o migraciones críticas (`src/domain/`, `src/security/`). Al terminar publica resumen y menciona a `@lead-verifier`.
-   - **`api-services`** (`workspace: "share"`, `model: "gemini-4-neon-high"`): Posee controladores, rutas e integraciones de contexto amplio (`src/api/`, `src/services/`). Prohibido editar `src/domain/` o `src/ui/`. Al terminar menciona a `@lead-verifier`.
-   - **`ui-and-tests`** (`workspace: "share"`, `model: "gemini-4-hydrogen-high"`): Posee componentes visuales y pruebas automatizadas (`src/ui/`, `tests/`). Al terminar menciona a `@lead-verifier`.
-   - **`lead-verifier`** (`workspace: "inherit"`, `model: "gemini-4-carbon-medium"`): Revisa los diffs de los 3 autores, ejecuta la batería completa de tests y reporta en el tablero (`@api-services corrige X` o `@coordinator todo verificado y listo para merge`).
+2. **Distribución de Roles (usando los IDs que devuelva `models`):**
+   - **`core-architect`** (`workspace: "share"`, **`Gemini Carbon Medium/High`**): Posee núcleo de dominio, seguridad o migraciones críticas (`src/domain/`, `src/security/`).
+   - **`api-services`** (`workspace: "share"`, **`Gemini Neon High`**): Posee controladores, rutas y servicios de contexto amplio (`src/api/`, `src/services/`).
+   - **`ui-and-tests`** (`workspace: "share"`, **`Gemini Helium High/XHigh`**): Posee componentes visuales, scripts y tests automatizados (`src/ui/`, `tests/`). *Ejecuta hasta 2x más rápido y con >40% menos tokens de salida que Hydrogen.*
+   - **`lead-verifier`** (`workspace: "inherit"`, **`Gemini Carbon Medium`** o **`Claude Opus/Sonnet 5.5`**): Revisa los diffs de los autores, ejecuta pruebas y reporta en el tablero (`@api-services corrige X` o `@coordinator listo para integrar`).
+3. **Cierre seguro:** Integra siempre los cambios de `workspace: "share"` o `"branch"` antes de ejecutar `kill`.
 
 ---
 
-## Playbook 3: Auditoría Independiente EGM + Reparación en Paralelo
+## Playbook 3: Auditoría Independiente EGM + Corrección Rápida con Helium
 
-Combina **Elephant-Goldfish Model (`egm-auditoria`)** con **Gemini 4 Carbon** y **Neon**:
+Combina **Elephant-Goldfish Model (`egm-auditoria`)** con **Helium**:
 
-1. **Fase Elephant:** Redacta la especificación o prototipo con `Orchestrator (Carbon)` o `Orchestrator (Neon)`.
-2. **Fase Goldfish:** Lanza los 4 peces sin memoria previa (`cliente`, `desconfiado`, `proteccion-datos`, `tecnico`) para detectar puntos ciegos en `goldfish_review_report.md`.
-3. **Fase Resolución en `/swarm`:** Tras aprobar qué puntos corregir, despliega un worker por módulo (`Neon` / `Hydrogen` en `workspace: "share"`) y un verificador (`Carbon` en `workspace: "inherit"`) para aplicar las correcciones simultáneamente.
+1. **Fase Elephant:** Define el diseño o spec con `Orchestrator → Gemini Carbon` o `Orchestrator → Gemini Neon`.
+2. **Fase Goldfish:** Lanza los 4 peces aislados sin memoria (`cliente`, `desconfiado`, `proteccion-datos`, `tecnico`) usando subagentes independientes para emitir `goldfish_review_report.md`.
+3. **Fase Resolución en `/swarm`:** Tras tu aprobación humana, asigna cada módulo a un worker **`Gemini Helium (High)`** (`workspace: "share"`) con un verificador **`Gemini Carbon`** o **`Claude Sonnet 5.5`** (`workspace: "inherit"`).
 
 ---
 
 ## Playbook 4: Fan-Out Programático con `run_workflow`
 
-Para transformaciones o auditorías repetitivas sobre decenas de archivos:
+Para auditorías o transformaciones repetitivas sobre muchos archivos sin debate en tablero:
 
 ```python
 phase("Mapeo Estructural")
 archivos = await agent(
     "Lista los archivos del módulo objetivo que requieren revisión. Solo rutas relativas.",
     schema={"type": "array", "items": {"type": "string"}},
-    role="Planificador Carbon/Neon",
+    role="Planificador Neon/Carbon",
     model="pro"
 )
 
-phase("Inspección Masiva en Paralelo")
+phase("Inspección Masiva Rápida (Helium/Flash Tier)")
 hallazgos = await parallel(archivos, lambda f: agent(
     f"Analiza {f} buscando fallos de seguridad, tipado o rendimiento. Responde en máximo 3 puntos concretos.",
     schema={"type": "string"},

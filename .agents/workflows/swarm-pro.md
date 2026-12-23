@@ -1,13 +1,13 @@
 ---
 name: swarm-pro
-description: Despliega un enjambre coordinado (/swarm) con la tríada Gemini 4 (Carbon para arquitectura/verificación, Neon para módulos 1M tokens e Hydrogen para ejecución rápida) usando gemini4-orchestrator-swarm.
+description: Despliega un enjambre coordinado (/swarm) con Carbon/Neon para arquitectura y Gemini Helium (sucesor de Hydrogen) para ejecucion paralela rapida, usando gemini4-orchestrator-swarm.
 ---
 
 # Workflow: swarm-pro
 
-Sigue la skill `gemini4-orchestrator-swarm` (y la skill interna `swarm`) para estructurar y lanzar un equipo de agentes en paralelo aprovechando la tríada completa **Gemini 4 Carbon + Neon + Hydrogen**:
+Sigue la skill `gemini4-orchestrator-swarm` (y la skill interna `swarm`) para estructurar y lanzar un equipo de agentes en paralelo aprovechando **Gemini Carbon**, **Gemini Neon**, **Gemini Helium** y **Claude 5.5**:
 
-1. **Verifica cuotas y modelos vigentes** con `swarm{action:"models"}` (evitando modelos *Leaving Soon* como `Argon` y `3.8 Flash`).
-2. **Divide la tarea sin colisiones de archivos:** asigna módulos críticos a `gemini-4-carbon-*` o `gemini-4-neon-high`, ejecución rápida/UI/tests a `gemini-4-hydrogen-high` (`workspace: "share"`), y al menos un `verifier` (`workspace: "inherit"`).
+1. **Verifica cuotas y IDs exactos** con `swarm{action:"models"}` (prioriza **`Gemini Helium`** sobre Hydrogen y evita modelos retirados como Argon o 3.8 Flash).
+2. **Divide la tarea sin colisiones de archivos:** asigna módulos críticos a **`Gemini Carbon`** o **`Gemini Neon`**, ejecución rápida/UI/tests a **`Gemini Helium`** (`workspace: "share"`), y al menos un **`verifier`** (`workspace: "inherit"`, en **`Gemini Carbon`** o **`Claude Opus/Sonnet 5.5`**).
 3. **Nombra el swarm** con `swarm{action:"title"}` y lanza los workers con briefs autocontenidos.
 4. **Muestra el enlace `open_board`** al usuario al final del turno de creación y coordina mediante `swarm_wait` y `read_board`.

@@ -1,35 +1,58 @@
-# Matriz de Modelos Gemini 4 (Carbon · Neon · Hydrogen) y Gestión de Cuotas en Gemini Pro
+# Matriz de Modelos (Carbon · Neon · Helium · Claude 5.5) y Menú Orchestrator en AI Pro
 
-## 1. Catálogo Activo Verificado en tu Cuenta (`swarm{action:"models", all:true}`)
+## 1. Catálogo Vigente en Antigravity (Plan Google AI Pro — Dic 2026)
 
-| Nivel | Modelos Activos | Estado Actual | Perfil y Ventaja Competitiva | Cuándo Elegirlo |
+| Categoría | Modelos en Selector UI | Niveles de Pensamiento | Perfil y Ventaja Competitiva | Cuándo Elegirlo |
 | :--- | :--- | :--- | :--- | :--- |
-| **Orquestadores Nativos** | `Orchestrator (Carbon)` (`gemini-pro-orchestrator`)<br>`Orchestrator (Neon)` (`gemini-pro-orchestrator-neon`) | ✅ **Activos** (Recarga 24h) | Alternancia automática entre cerebro planificador (**Carbon** o **Neon**) y ejecutor veloz (**Hydrogen**) en la misma sesión. | Usa **Orchestrator (Carbon)** para retos de alta complejidad arquitectónica y **Orchestrator (Neon)** para desarrollo rápido o contextos de 1M tokens. |
-| **Frontera Profunda** | `Gemini 4 Carbon` (`Low`, `Medium`, `High`) | ✅ **Activo** (Recarga 24h) | Máxima capacidad de razonamiento multi-paso, abstracción arquitectónica y depuración profunda. | Diseño de sistemas (*Elephant* en EGM), refactorizaciones delicadas, seguridad y verificación crítica. |
-| **Frontera Ágil (1M)** | `Gemini 4 Neon` (`Low`, `Medium`, `High`, `XHigh`) | ✅ **Activo** (Recarga 24h) | **Ventana unificada de 1M tokens (In/Out)**, 3x más rápido que Carbon y excelente coste/tarea. | Programación intensiva, lectura de repositorios completos y workers principales en `/swarm`. |
-| **Alta Velocidad** | `Gemini 4 Hydrogen` (`Low`, `Medium`, `High`, `XHigh`) | ✅ **Activo** (Recarga 24h) | Ejecución ultrarrápida y alto rendimiento espacial (especialmente en `High` y `XHigh`). | Workers ejecutores en `/swarm`, tests, maquetación UI y sustituto directo de Flash 3.8. |
-| **Contraste Externo** | `Claude Opus 5.5` / `Sonnet 5.5` (`Low`, `Medium`, `High`) | ✅ **Activos** (Recarga 24h) | Segunda perspectiva de otra familia de modelos frontera. | Auditorías *Goldfish* (`egm-auditoria`) y rol `verifier` en `/swarm`. |
-| **En Retirada** | `Gemini 4 Argon` / `Orchestrator (Argon)`<br>`Gemini 3.8 Flash` | ⚠️ **Leaving Soon** | Modelos de transición previos a la activación completa de Carbon + Neon + Hydrogen. | No iniciar nuevos workflows fijos sobre ellos: migra `Argon` → **`Carbon`/`Neon`** y `3.8 Flash` → **`Hydrogen`**. |
+| **Menú Agrupado `Orchestrator`** 🆕 | `Gemini Neon`<br>`Gemini Carbon`<br>`Claude Opus 5.5` | Control dinámico Planner ↔ Executor | Reúne los 3 cerebros planificadores en un solo submenú desplegable, delegando ejecución veloz en **Helium** / Hydrogen sin cambiar de modelo manualmente. | **Opción por defecto en 1 sesión:** `Neon` (diario / 1M tokens), `Carbon` (arquitectura crítica), `Claude Opus 5.5` (planificador multi-familia). |
+| **Frontera Profunda** | `Gemini Carbon` | `Low`, `Medium`, `High` | Máxima capacidad de razonamiento multi-paso y diseño de largo horizonte. | Arquitectura pura (*Elephant* en EGM), seguridad, algoritmos complejos y `verifier` líder. |
+| **Frontera Ágil (1M)** | `Gemini Neon` 🆕 | `Low`, `Medium`, `High`, `XHigh` | **1M tokens unificados (In/Out)**, ~3x más rápido que Carbon y excelente coste/tarea. | Programación intensiva, lectura de repositorios completos y workers pesados en `/swarm`. |
+| **Ejecución Ultrarrápida (1M)** | **`Gemini Helium`** 🆕 | `Minimal`, `Low`, `Medium`, `High` *(default)*, `XHigh` | Sucesor de Hydrogen: **>40% menos tokens de salida**, **20%–30% menos coste** en código en vivo, hasta **2x más rápido** y **40% menos reversiones** de ediciones. | **Caballo de batalla diario y workers de `/swarm`:** código, UI, tests, subagentes paralelos y tareas de alto volumen. |
+| **Transición / Legado** | `Gemini Hydrogen` | `Low`, `Medium`, `High`, `XHigh` | Predecesor directo de Gemini Helium; aún visible temporalmente en el menú. | Respaldo/failover si hiciera falta. Priorizar **`Gemini Helium`** en todo flujo nuevo. |
+| **Contraste Externo** | `Claude Opus 5.5`<br>`Claude Sonnet 5.5` | `Low`, `Medium`, `High` | Segunda familia de modelos frontera (Opus también integrado en `Orchestrator`). | Auditorías *Goldfish* (`egm-auditoria`) y rol `verifier` en `/swarm`. |
+| **Retirados del Selector** | *`Gemini Argon`*, *`Gemini 3.8 Flash`* | — | Ya no aparecen en el menú actual de Google AI Pro. | Migrados: `Argon` → **`Carbon` / `Neon`**; `3.8 Flash` → **`Helium`**. |
 
 ---
 
-## 2. Cómo Funciona el Modo Orchestrator con Carbon vs. Neon
+## 2. Comparativa Técnica: `Gemini Helium` vs. `Gemini Hydrogen`
 
-1. **`Orchestrator (Carbon)` (`gemini-pro-orchestrator`):**
-   - Implementa el flujo clásico de máxima precisión de Antigravity: **Gemini 4 Carbon** descompone el problema, diseña contratos e invariantes, y delega la codificación línea por línea y ejecución de comandos en **Gemini 4 Hydrogen**. Si una prueba falla, **Carbon** reexamina la causa raíz antes de que Hydrogen vuelva a editar.
-2. **`Orchestrator (Neon)` (`gemini-pro-orchestrator-neon`):**
-   - Mantiene la misma mecánica dual pero usando **Gemini 4 Neon** (3 veces más veloz y con ventana unificada de **1 millón de tokens**) como planificador, ideal cuando la tarea requiere absorber decenas de archivos largos con respuesta casi instantánea.
+Datos del anuncio oficial de Google (`blog.google/.../introducing-gemini-helium/`), documentación de Antigravity y *Artificial Analysis (v5.1)* (referenciados en el vídeo de Salutecnia `WKuu35r79dU`):
+
+| Dimensión | Gemini Hydrogen | **Gemini Helium** 🆕 | Impacto Práctico |
+| :--- | :--- | :--- | :--- |
+| **Ventana de contexto** | 1M tokens unificados | **1M tokens unificados** (1.048.576) | Igual capacidad masiva para código, PDF, imagen, audio y vídeo. |
+| **Tokens de salida (nivel default)** | Línea base | **>40% menos tokens de salida** | Respuestas más concisas, menos saturación de contexto y menor gasto. |
+| **Coste de codificación en vivo** | Línea base | **20%–30% más barato** | Mayor rendimiento de cuota en sesiones largas y `/swarm`. |
+| **Velocidad de ejecución** | Rápido | **Hasta 2x más rápido** (turnos `XHigh`) | Iteraciones ágiles en pruebas, edición multi-archivo y herramientas. |
+| **Reversiones / cancelaciones de código** | Línea base | **~40% menos reversiones** | Ediciones más precisas y menor fricción en bucles de corrección. |
+| **Niveles de pensamiento** | `Low` – `XHigh` | **`Minimal`**, `Low`, `Medium`, `High`, `XHigh` | Recupera el modo `Minimal` para microtareas de latencia ultrabaja. |
+| **AA Intelligence Index v5.1** | ~50 | **55** (`XHigh`, empata con Claude Opus 5.5) | Inteligencia de primer nivel a ~1/3 del coste por tarea. |
+| **Terminal-Bench 4.1** | 59.7% | **60.0%** | Mayor solvencia en tareas agénticas de terminal y código. |
+| **Precio API de referencia** | `$1.50` / `$7.50` por 1M (In/Out) | `$1.50` / `$7.50` por 1M (In/Out) | Mismo precio unitario, pero **mucho menor coste real por tarea**. |
+
+> [!TIP]
+> **Trade-off a considerar:** Aunque Helium supera claramente a Hydrogen en eficiencia, velocidad y precisión general, en auditorías estrictas de veracidad o seguridad crítica conviene acompañarlo con un verificador independiente (**`Gemini Carbon`**, **`Gemini Neon`** o **`Claude Opus/Sonnet 5.5`**).
 
 ---
 
-## 3. Cadena de Respaldo de Cuotas (Failover sin Pérdida de Contexto)
+## 3. Nuevo Menú Agrupado `Orchestrator`
 
-Si durante un `/swarm` intensivo un modelo consume su presupuesto del ciclo actual, aplica cambio en caliente (`swarm{action:"model", name, model}`):
+En la interfaz actual de Antigravity, los antiguos orquestadores separados se consolidaron bajo una sola entrada **`Orchestrator`**, permitiendo elegir el cerebro planificador:
 
-1. **`gemini-4-carbon-high` / `medium`** (Razonamiento máximo)
-   ↓ *failover en caliente a*
-2. **`gemini-4-neon-xhigh` / `high`** (1M tokens, razonamiento frontera rápido)
-   ↓ *failover en caliente a*
-3. **`gemini-4-hydrogen-xhigh` / `high`** (Ejecución veloz de alta capacidad)
-   ↓ *o contraste en*
-4. **`claude-sonnet-5-5-high` / `claude-opus-5-5-medium`**.
+1. **`Orchestrator → Gemini Neon`**: Planificación veloz con 1M de contexto unificado. **Recomendado como estándar diario.**
+2. **`Orchestrator → Gemini Carbon`**: Planificación de máxima profundidad para arquitectura crítica y bugs complejos.
+3. **`Orchestrator → Claude Opus 5.5`**: Planificación multi-familia (Anthropic) combinada con la ejecución rápida integrada en Antigravity.
+
+---
+
+## 4. Cadena de Failover de Cuotas en `/swarm` (Sin Pérdida de Contexto)
+
+Cuando un worker alcance su límite en una sesión intensa, cambia su modelo en caliente con `swarm{action:"model", name, model}` (verificando primero el ID exacto con `swarm{action:"models"}`):
+
+1. **`Gemini Carbon` (`High`/`Medium`)** — Razonamiento máximo
+   ↓ *failover en caliente*
+2. **`Gemini Neon` (`XHigh`/`High`)** — 1M tokens, razonamiento frontera ágil
+   ↓ *failover en caliente*
+3. **`Gemini Helium` (`XHigh`/`High`)** — Ejecutor eficiente (-40% tokens salida)
+   ↓ *respaldo / contraste*
+4. **`Gemini Hydrogen` (`High`/`XHigh`)** o **`Claude Sonnet 5.5` / `Claude Opus 5.5`**.

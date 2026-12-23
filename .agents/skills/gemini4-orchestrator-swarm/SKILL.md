@@ -1,92 +1,101 @@
 ---
 name: gemini4-orchestrator-swarm
-description: Orquesta la triada completa Gemini 4 (Carbon, Neon, Hydrogen) y los modos Orchestrator (Carbon/Neon) junto con enjambres paralelos (/swarm y run_workflow) en el plan Gemini Pro de Google Antigravity.
+description: Orquesta la familia Gemini 4 (Carbon, Neon, Helium y Hydrogen) y el nuevo menu agrupado Orchestrator (Neon, Carbon, Claude Opus 5.5) junto con enjambres paralelos (/swarm y run_workflow) en el plan Gemini Pro de Google Antigravity.
 ---
 
-# Gemini 4 Full Triad (Carbon · Neon · Hydrogen) Orchestrator & Swarm Pro
+# Gemini 4 (Carbon · Neon · Helium) Orchestrator & Swarm Pro
 
-Habilidad maestra para aprovechar al máximo la **tríada completa de Gemini 4** ahora activa al 100% en tu plan **Gemini AI Pro** (**`Carbon`**, **`Neon`** e **`Hydrogen`**), sus modos nativos **`Orchestrator (Carbon)`** y **`Orchestrator (Neon)`**, y el despliegue de equipos paralelos con **`/swarm`** y **`run_workflow`**.
-
----
-
-## 1. Mapa Oficial de Modelos Activos en tu Cuenta Gemini Pro
-
-Verificado en vivo mediante `swarm{action:"models", all:true}` y el selector actual de Antigravity:
-
-| Modelo en Antigravity | ID Interno (`model`) | Estado / Ciclo Cuota | Perfil Técnico | Rol Ideal en Ingeniería |
-| :--- | :--- | :--- | :--- | :--- |
-| **Orchestrator (Carbon)** 🏆 | `gemini-pro-orchestrator` | ✅ Activo · Recarga 24h | **Carbon (Planner) + Hydrogen (Executor)** | **Orquestador Frontera Máximo:** Carbon diseña arquitectura compleja y supervisa; Hydrogen escribe código y corre tests en la misma sesión. |
-| **Gemini 4 Carbon** (`Low` / `Medium` / `High`) 🧠 | `gemini-4-carbon-*` | ✅ Activo · Recarga 24h | Razonamiento profundo de largo horizonte | **Arquitecto Principal (*Elephant*) y Juez Crítico:** Diseño de sistemas distribuidos, algoritmos complejos, seguridad y desbloqueo de fallos graves. |
-| **Orchestrator (Neon)** ⭐ | `gemini-pro-orchestrator-neon` | ✅ Activo · Recarga 24h | **Neon (1M Tokens) + Hydrogen** | **Orquestador Ágil Diario:** Ideal para flujos continuos rápidos con contexto unificado de 1 millón de tokens. |
-| **Gemini 4 Neon** (`Low` / `Medium` / `High` / `XHigh`) ⚡ | `gemini-4-neon-*` | ✅ Activo · Recarga 24h | **1M tokens (In/Out)**, 3x más rápido que Carbon | **Caballo de Batalla en Programación y `/swarm`:** Lectura de repositorios completos, workers de lógica pesada y refactorización multi-archivo. |
-| **Gemini 4 Hydrogen** (`Low` / `Medium` / `High` / `XHigh`) 🚀 | `gemini-4-hydrogen-*` | ✅ Activo · Recarga 24h | Alta velocidad y eficiencia espacial | **Ejecutor Paralelo Masivo:** Workers rápidos en `/swarm`, UI, tests unitarios y reemplazo directo de Flash 3.8. |
-| **Claude Opus 5.5 / Sonnet 5.5** | `claude-*-5-5-*` | ✅ Activo · Recarga 24h | Contraste multi-familia | **Verificador Independiente (*Goldfish* / `verifier`):** Revisión cruzada imparcial de diffs y planes. |
-| *Gemini 4 Argon / Orchestrator (Argon)* | `gemini-4-argon-*` | ⚠️ *Leaving Soon* | En transición | Sustituido oficialmente por **Gemini 4 Carbon** y **Gemini 4 Neon**. |
-| *Gemini 3.8 Flash* | `gemini-3.8-flash-*` | ⚠️ *Leaving Soon* | En transición | Sustituido oficialmente por **Gemini 4 Hydrogen (`Low`/`Medium`)**. |
+Habilidad maestra para aprovechar al máximo la nueva alineación de modelos en tu plan **Google AI Pro**: **`Gemini Carbon`**, **`Gemini Neon`**, **`Gemini Helium`** (nuevo sucesor veloz y eficiente de **`Gemini Hydrogen`**), **`Claude Opus 5.5` / `Sonnet 5.5`**, el **nuevo menú agrupado `Orchestrator`**, y el despliegue paralelo con **`/swarm`** y **`run_workflow`**.
 
 ---
 
-## 2. Sinergia de la Tríada Gemini 4: Carbon + Neon + Hydrogen
+## 1. Mapa Actualizado del Selector en Antigravity (Google AI Pro)
 
-Con **Gemini 4 Carbon** habilitado en el plan Pro, dispones exactamente de la arquitectura original concebida por Google para Antigravity:
+Alineado con el menú agrupado actual de Antigravity y el lanzamiento oficial de **Gemini Helium** (diciembre 2026):
 
-1. **Modo `Orchestrator` Nativo (`Carbon` ↔ `Hydrogen` o `Neon` ↔ `Hydrogen`):**
-   - En lugar de usar un solo modelo rígido de principio a fin, **Orchestrator** alterna dinámicamente el control dentro de la misma conversación:
-     - **Carbon** (en `Orchestrator (Carbon)`) o **Neon** (en `Orchestrator (Neon)`) analiza dependencias, traza el plan y resuelve ambigüedades.
-     - **Hydrogen** toma el relevo automáticamente para editar archivos, implementar funciones y ejecutar la suite de tests a máxima velocidad.
-     - Si **Hydrogen** encuentra un test roto o una contradicción de diseño, devuelve el control inmediatamente a **Carbon / Neon** para reajustar la estrategia.
-2. **División de Trabajo en Enjambre (`/swarm`):**
-   - **Coordinador / Arquitecto:** `Gemini 4 Carbon (High/Medium)` o `Gemini 4 Neon (High)`.
-   - **Workers de Dominio y Contexto Amplio (1M tokens):** `gemini-4-neon-high` / `gemini-4-neon-medium`.
-   - **Workers de Ejecución Rápida / UI / Tests:** `gemini-4-hydrogen-high` / `gemini-4-hydrogen-xhigh`.
-   - **Verificadores Críticos:** `gemini-4-carbon-medium`, `gemini-4-neon-high` o `claude-sonnet-5-5-high`.
+| Modelo / Opción en UI | Estado | Perfil Técnico Clave | Rol Ideal en Ingeniería |
+| :--- | :--- | :--- | :--- |
+| **`Orchestrator`** *(menú agrupado)* 🆕 | ✅ Activo | **Planner + Ejecutor dinámico en la misma sesión** (3 opciones de planificador: **`Gemini Neon`**, **`Gemini Carbon`**, **`Claude Opus 5.5`**) | **Modo Principal por Defecto:** El planificador diseña y supervisa; el ejecutor veloz (**Helium** / Hydrogen) edita código y corre tests sin cambiar de modelo manualmente. |
+| **`Gemini Neon`** (`Low` / `Medium` / `High` / `XHigh`) 🆕 | ✅ Activo | **1M tokens unificados (In/Out)**, ~3x más rápido que Carbon | **Programación Compleja y Repositorios Grandes:** Planificador ágil, análisis multi-archivo y workers de lógica pesada en `/swarm`. |
+| **`Gemini Carbon`** (`Low` / `Medium` / `High`) 🧠 | ✅ Activo | Razonamiento profundo de largo horizonte | **Arquitecto Principal (*Elephant*) y Juez Crítico:** Sistemas complejos, algoritmos, seguridad y verificación líder. |
+| **`Gemini Helium`** (`Minimal` / `Low` / `Medium` / `High` / `XHigh`) 🆕 | ✅ Activo | **1M tokens unificados**, **>40% menos tokens de salida** y hasta **2x más rápido** que Hydrogen (`XHigh`: **55** en AA Intelligence Index v5.1) | **Nuevo Ejecutor Estrella y Workers de `/swarm`:** Sustituye a Hydrogen como modelo principal para alta velocidad, subagentes paralelos, UI, tests y tareas cotidianas. |
+| **`Gemini Hydrogen`** (`Low` / `Medium` / `High` / `XHigh`) | 🟡 Transición | Predecesor directo de Helium | Mantener solo como respaldo o compatibilidad puntual; migrar nuevos flujos a **`Gemini Helium`**. |
+| **`Claude Opus 5.5` / `Sonnet 5.5`** | ✅ Activo | Contraste multi-familia (Opus ahora también en **Orchestrator**) | **Planificador Alternativo o Verificador Cruzado (*Goldfish* / `verifier`):** Auditorías imparciales de diffs y arquitectura. |
+| *`Gemini Argon` / `Gemini 3.8 Flash`* | ⛔ Retirados | Ya no aparecen en el selector actual de AI Pro | Sustituidos por **Carbon/Neon** (en lugar de Argon) y **Helium** (en lugar de Flash 3.8 / Hydrogen). |
+
+> [!NOTE]
+> Los IDs exactos internos del motor de enjambres (como `gemini-4-helium-*` o las variantes de `Orchestrator`) pueden variar entre versiones de Antigravity. Consulta siempre `swarm{action:"models"}` únicamente cuando el usuario solicite iniciar un `/swarm` para verificar nombres exactos y cuotas en vivo.
 
 ---
 
-## 3. Árbol de Decisión Rápido en Antigravity
+## 2. El Nuevo Menú Agrupado `Orchestrator`
+
+En lugar de entradas separadas para cada orquestador, Antigravity agrupa ahora la orquestación híbrida en un único submenú **`Orchestrator`** con **3 cerebros planificadores**:
+
+1. **`Orchestrator → Gemini Neon`:** Planificación rápida con **1M de tokens unificados** + ejecución veloz. **Ideal como opción diaria por defecto.**
+2. **`Orchestrator → Gemini Carbon`:** Planificación arquitectónica máxima de largo horizonte + ejecución veloz. **Ideal para sistemas críticos, migraciones delicadas o bugs difíciles.**
+3. **`Orchestrator → Claude Opus 5.5`:** Planificación frontera multi-familia + ejecución veloz. **Ideal cuando quieras criterio arquitectónico de Anthropic ejecutado con eficiencia en Antigravity.**
+
+> **Nota sobre cuota:** Al combinar un planificador de alto nivel con un ejecutor más ligero (**Helium** / Hydrogen), los modos **`Orchestrator`** reducen significativamente el consumo de tokens y el tiempo por turno frente a ejecutar toda la sesión en modo puro pesado.
+
+---
+
+## 3. ¿Por Qué Priorizar `Gemini Helium` sobre `Gemini Hydrogen`?
+
+Según el anuncio oficial de Google DeepMind y benchmarks independientes (Artificial Analysis v5.1):
+- **>40% menos tokens de salida** en su nivel de razonamiento por defecto manteniendo la misma puntuación de inteligencia máxima de Hydrogen.
+- **20%–30% menos coste** en codificación en vivo y hasta **2x más rápido** en turnos de código (especialmente en `XHigh`).
+- **40% menos reversiones/cancelaciones** de ediciones de código y mejor disciplina de repositorio (menos lecturas repetidas).
+- **1M de tokens unificados** (entrada + salida) y **5 niveles de pensamiento configurables**: `Minimal`, `Low`, `Medium`, `High` (por defecto) y `XHigh`.
+- **Intelligence Index v5.1:** **55** en `XHigh` (vs. ~50 de Hydrogen), empatando con `Claude Opus 5.5` a ~1/3 del coste por tarea.
+- **Terminal-Bench 4.1:** **60.0%** (vs. 59.7% de Hydrogen).
+- **Trade-off a vigilar:** En prompts de máxima estrictez factual, valida salidas críticas con un verificador independiente (**Carbon**, **Neon** o **Claude 5.5**).
+
+---
+
+## 4. Árbol de Decisión Rápido en Antigravity
 
 ```mermaid
 flowchart TD
-    A["Tarea de Ingeniería en Antigravity"] --> B{"¿Complejidad y Paralelismo?"}
-    B -->|"Arquitectura crítica + Codificación guiada<br/>(1 sola conversación)"| C["🏆 Orchestrator (Carbon)<br/>Carbon planifica ↔ Hydrogen ejecuta"]
-    B -->|"Desarrollo ágil diario o Contexto Masivo 1M<br/>(1 sola conversación)"| D["⭐ Orchestrator (Neon) / Neon (High)<br/>3x más rápido · 1M Tokens In/Out"]
-    B -->|"Diseño puro, Seguridad, Algoritmos o<br/>Especificación EGM (Elephant)"| E["🧠 Gemini 4 Carbon (High)<br/>Razonamiento profundo puro"]
-    B -->|"Proyecto grande divisible en 3+ frentes<br/>simultáneos sin colisión"| F["🐝 /swarm-pro (Enjambre Mixto)<br/>Coord: Carbon/Neon · Workers: Neon + Hydrogen"]
-    B -->|"Procesamiento por lotes sobre N archivos<br/>sin debate en tablero"| G["⚡ run_workflow (Python)<br/>parallel() + pipeline()"]
+    A["Nueva Tarea en Antigravity"] --> B{"¿Alcance y Paralelismo?"}
+    B -->|"Flujo diario / App web / Contexto 1M<br/>(1 sola conversación)"| C["⭐ Orchestrator → Gemini Neon<br/>Planifica Neon ↔ Ejecuta veloz"]
+    B -->|"Arquitectura crítica / Seguridad / Bug grave<br/>(1 sola conversación)"| D["🏆 Orchestrator → Gemini Carbon<br/>Planifica Carbon ↔ Ejecuta veloz"]
+    B -->|"Segunda opinión multi-familia<br/>(1 sola conversación)"| E["🧩 Orchestrator → Claude Opus 5.5<br/>Planifica Opus ↔ Ejecuta veloz"]
+    B -->|"Tareas rápidas, UI, tests, scripts o<br/>subagentes paralelos de alto volumen"| F["⚡ Gemini Helium (Low / Medium / High / XHigh)<br/>Sustituto de Hydrogen (-40% tokens salida)"]
+    B -->|"Proyecto grande divisible en 3+ frentes<br/>sin colisión de archivos"| G["🐝 /swarm-pro (Enjambre Mixto)<br/>Coord: Carbon/Neon · Workers: Neon + Helium"]
+    B -->|"Lotes repetitivos sobre N archivos<br/>sin debate en tablero"| H["🔄 run_workflow (Python)<br/>parallel() + pipeline()"]
 ```
 
 ---
 
-## 4. Protocolo `/swarm-pro` con la Tríada Carbon · Neon · Hydrogen
+## 5. Protocolo `/swarm-pro` (Carbon · Neon · Helium · Claude 5.5)
 
 ### Paso 1: Inspección de Cuotas y Creación del Swarm
+Al invocar `/swarm` o `/swarm-pro`:
 ```json
 swarm{"action": "models"}
-swarm{"action": "title", "title": "Arquitectura Carbon + Ejecución Paralela Neon/Hydrogen"}
+swarm{"action": "title", "title": "Ejecución Paralela Carbon/Neon + Workers Helium"}
 ```
 
-### Paso 2: Asignación Óptima de Modelos por Worker (`swarm{action:"add"}`)
+### Paso 2: Asignación Óptima de Roles por Modelo
 > [!IMPORTANT]
-> Evita asignar modelos marcados como *Leaving Soon* (`gemini-4-argon-*`, `gemini-3.8-flash-*`). Utiliza siempre la generación vigente **Carbon / Neon / Hydrogen**:
-- **Worker de Núcleo / Arquitectura / Migración Compleja (`workspace: "share"`):**
-  - `model: "gemini-4-carbon-medium"` (razonamiento máximo) o `model: "gemini-4-neon-high"` (1M de tokens y alta velocidad).
-- **Worker de Implementación de Módulos / APIs (`workspace: "share"`):**
-  - `model: "gemini-4-neon-medium"` o `model: "gemini-4-neon-high"`.
-- **Worker de Frontend / UI / Tests / Scripts (`workspace: "share"`):**
-  - `model: "gemini-4-hydrogen-high"` o `model: "gemini-4-hydrogen-xhigh"`.
-- **Verifier Independiente (`workspace: "inherit"` — 1 por cada 2 a 4 autores):**
-  - `model: "gemini-4-carbon-high"` (para auditoría arquitectónica estricta) o `model: "claude-sonnet-5-5-high"` (contraste entre familias).
+> Usa los nombres exactos devueltos por `swarm{action:"models"}`. Evita modelos retirados (`Argon`, `3.8 Flash`) y prioriza **`Gemini Helium`** frente a `Hydrogen` para workers ejecutores:
+- **Worker de Núcleo / Arquitectura / Seguridad (`workspace: "share"`):** `Gemini Carbon (Medium/High)` o `Gemini Neon (High)`.
+- **Worker de Servicios / APIs / Contexto Amplio 1M (`workspace: "share"`):** `Gemini Neon (Medium/High)`.
+- **Worker de Ejecución Rápida / UI / Tests / Refactors Acotados (`workspace: "share"`):** **`Gemini Helium (Medium/High/XHigh)`** *(hasta 2x más rápido y >40% menos tokens de salida que Hydrogen)*.
+- **Verifier Independiente (`workspace: "inherit"` — 1 por cada 2 a 4 autores):** `Gemini Carbon (Medium/High)` o `Claude Opus 5.5` / `Sonnet 5.5` (contraste multi-familia para auditar diffs y detectar alucinaciones o errores).
 
-### Paso 3: Reglas Operativas del Coordinador
-1. **Cero colisión de archivos:** Un archivo o subdirectorio pertenece a un único worker autor.
-2. **Turno inicial:** Lanza todos los workers iniciales con `swarm{action:"add"}`, entrega el enlace `open_board` al usuario y **finaliza tu turno** para activar `post_message`, `read_board` y `swarm_wait`.
-3. **Referencias limpias:** Comunica hallazgos citando el número de mensaje del tablero (`#4`, `#6`) sin copiar bloques extensos.
-4. **Relevo dinámico de cuota (`model` switch):** Si `Carbon` alcanza un tope de cuota durante una sesión intensa, transfiere el worker en caliente a `gemini-4-neon-xhigh` o `gemini-4-hydrogen-xhigh` con `swarm{action:"model", name, model}` conservando toda su conversación.
-5. **Merge obligatorio antes de `kill`:** Integra los commits de `workspace: "share"` o `"branch"` en la rama principal antes de cerrar cualquier worker.
+### Paso 3: Reglas Operativas y Failover
+1. **Cero colisión de archivos:** Un archivo o carpeta pertenece a un único worker autor.
+2. **Turno inicial:** Crea los workers con `swarm{action:"add"}`, muestra `open_board` y termina tu turno para activar `post_message`, `read_board` y `swarm_wait`.
+3. **Referencias por secuencia:** Cita `#4`, `#6` en el tablero sin duplicar informes largos.
+4. **Failover en caliente (`model` switch):** Si un worker se queda sin cuota, cambia su modelo sin usar `kill`:
+   `Carbon` → `Neon (High/XHigh)` → **`Helium (XHigh)`** → `Hydrogen (High/XHigh)` / `Claude Sonnet 5.5`.
+5. **Merge obligatorio antes de `kill`:** Integra los cambios de `workspace: "share"` o `"branch"` antes de eliminar cualquier worker.
 
 ---
 
-## 5. Referencias Detalladas
+## 6. Referencias Detalladas
 
-- [references/model-tiers-and-quotas.md](references/model-tiers-and-quotas.md): Matriz completa de **Carbon, Neon e Hydrogen**, transición de modelos *Leaving Soon* (`Argon` y `Flash 3.8`) y gestión de cuotas.
-- [references/swarm-playbooks.md](references/swarm-playbooks.md): Playbooks listos para ejecutar con **`Orchestrator (Carbon)`**, **`Orchestrator (Neon)`** y enjambres mixtos `/swarm`.
+- [references/model-tiers-and-quotas.md](references/model-tiers-and-quotas.md): Comparativa técnica **Gemini Helium vs. Hydrogen**, benchmarks, nuevo menú **Orchestrator** y cadena de failover.
+- [references/swarm-playbooks.md](references/swarm-playbooks.md): Playbooks actualizados con **`Orchestrator` agrupado**, **`Gemini Helium`** y enjambres `/swarm`.
